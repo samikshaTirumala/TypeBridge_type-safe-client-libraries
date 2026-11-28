@@ -1,0 +1,4 @@
+paymentId,orderId,amount,currency,status,settledAt
+pay_901,7318,12345678901234567890.2500,GBP,settled,2026-03-14T09:31:12Z
+pay_902,7319,68.7500,EUR,settled,2026-03-15T11:07:03Z
+pay_903,7320,18.9500,JPY,pending,

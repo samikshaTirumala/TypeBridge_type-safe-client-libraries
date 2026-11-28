@@ -1,0 +1,5 @@
+[
+  { "orderId": 7318, "customerId": "cus_1001", "total": "12345678901234567890.2500", "status": "paid", "placedAt": "2026-03-14T09:30:00.000Z" },
+  { "orderId": 7319, "customerId": "cus_1002", "total": "68.7500", "status": "fulfilled", "placedAt": "2026-03-15T11:06:42.000Z" },
+  { "orderId": 7320, "customerId": "cus_1003", "total": "18.9500", "status": "pending", "placedAt": "2026-03-16T17:22:05.000Z" }
+]

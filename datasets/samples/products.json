@@ -1,0 +1,5 @@
+[
+  { "productId": "prd_2001", "name": "Field Notebook", "price": "18.9500", "currency": "GBP", "stock": 84 },
+  { "productId": "prd_2002", "name": "Studio Pen Set", "price": "32.0000", "currency": "EUR", "stock": 27 },
+  { "productId": "prd_2003", "name": "Travel Case", "price": "46.7500", "currency": "USD", "stock": 12 }
+]

@@ -1,0 +1,5 @@
+[
+  { "customerId": "cus_1001", "name": "Mina Patel", "email": "mina@example.test", "country": "GB", "joinedAt": "2025-08-03T10:12:00Z" },
+  { "customerId": "cus_1002", "name": "Jonas Berg", "email": "jonas@example.test", "country": "SE", "joinedAt": "2025-09-11T08:30:00Z" },
+  { "customerId": "cus_1003", "name": "Aiko Tanaka", "email": "aiko@example.test", "country": "JP", "joinedAt": "2025-10-19T13:05:00Z" }
+]

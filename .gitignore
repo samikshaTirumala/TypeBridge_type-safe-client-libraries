@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*.local
+coverage/
+.DS_Store
+*.log
+**/__pycache__/
+sdk/java/target/
+sdk/csharp/bin/
+sdk/csharp/obj/
+sdk/cpp/build/

@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String                @id @default(cuid())
+  name               String
+  email              String                @unique
+  passwordHash       String
+  role               String                @default("USER")
+  createdAt          DateTime              @default(now())
+  apiKeys            APIKey[]
+  types              TypeDefinition[]
+  schemas            Schema[]
+  serializations     SerializationRecord[]
+  validations        ValidationResult[]
+  datasets           Dataset[]
+  benchmarks         BenchmarkResult[]
+  auditLogs          AuditLog[]
+}
+
+model APIKey {
+  id          String   @id @default(cuid())
+  name        String
+  keyHash     String   @unique
+  prefix      String
+  lastUsedAt  DateTime?
+  createdAt   DateTime @default(now())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model TypeDefinition {
+  id          String   @id @default(cuid())
+  name        String
+  primitive   String
+  description String   @default("")
+  rules       Json     @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, name])
+  @@index([userId, primitive])
+}
+
+model Schema {
+  id            String         @id @default(cuid())
+  name          String
+  description   String         @default("")
+  currentVersion Int           @default(1)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  userId        String
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  versions      SchemaVersion[]
+  validations   ValidationResult[]
+
+  @@unique([userId, name])
+  @@index([userId, updatedAt])
+}
+
+model SchemaVersion {
+  id         String   @id @default(cuid())
+  version    Int
+  definition Json
+  createdAt  DateTime @default(now())
+  schemaId   String
+  schema     Schema   @relation(fields: [schemaId], references: [id], onDelete: Cascade)
+
+  @@unique([schemaId, version])
+}
+
+model SerializationRecord {
+  id                  String   @id @default(cuid())
+  sourceLanguage      String
+  destinationLanguage String
+  inputData           Json
+  outputData          Json
+  durationMs          Float
+  success             Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  userId              String
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, sourceLanguage, destinationLanguage])
+}
+
+model ValidationResult {
+  id        String   @id @default(cuid())
+  passed    Boolean
+  errors    Json
+  createdAt DateTime @default(now())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  schemaId  String?
+  schema    Schema?  @relation(fields: [schemaId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+}
+
+model Dataset {
+  id          String   @id @default(cuid())
+  name        String
+  format      String
+  rowCount    Int
+  fields      Json
+  records     Json
+  createdAt   DateTime @default(now())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model BenchmarkResult {
+  id          String   @id @default(cuid())
+  operation   String
+  durationMs  Float
+  payloadBytes Int
+  throughput  Float
+  accuracy    Float
+  createdAt   DateTime @default(now())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json     @default("{}")
+  createdAt DateTime @default(now())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}

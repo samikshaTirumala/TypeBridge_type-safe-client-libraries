@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(typebridge_example LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(CURL REQUIRED)
+find_package(nlohmann_json 3.10 REQUIRED)
+add_executable(typebridge_example example.cpp)
+target_link_libraries(typebridge_example PRIVATE CURL::libcurl nlohmann_json::nlohmann_json)
