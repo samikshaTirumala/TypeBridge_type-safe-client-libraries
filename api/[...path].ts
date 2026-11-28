@@ -1,3 +1,1 @@
-import { app } from '../backend/src/app.js'
-
-export default app
+export { app as default } from '../backend/src/app.js'
