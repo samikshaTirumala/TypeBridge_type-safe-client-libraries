@@ -1,3 +1,10 @@
 {
-  "buildCommand": "npm run build"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "builds": [
+    {
+      "src": "api/\\[...path\\].ts",
+      "use": "@vercel/node"
+    }
+  ]
 }
