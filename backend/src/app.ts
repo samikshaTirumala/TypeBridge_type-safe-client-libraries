@@ -13,6 +13,7 @@ import { registryRouter } from './routes/registry.js'
 
 export const app = express()
 
+app.set('trust proxy', 1)
 app.use(cors({ origin: process.env.FRONTEND_ORIGIN?.split(',') ?? 'http://localhost:5173' }))
 app.use(express.json({ limit: '6mb' }))
 app.use('/api', rateLimit({ windowMs: 60_000, limit: 180, standardHeaders: 'draft-8', legacyHeaders: false }))

@@ -10,3 +10,5 @@ sdk/java/target/
 sdk/csharp/bin/
 sdk/csharp/obj/
 sdk/cpp/build/
+.vercel
+.env.local

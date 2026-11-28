@@ -37,6 +37,21 @@ describe('REST API', () => {
     expect(response.body).toMatchObject({ status: 'ok', database: 'connected' })
   })
 
+  it('uses the trusted proxy client IP for rate limiting', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    try {
+      const response = await request(app)
+        .get('/api/health')
+        .set('Forwarded', 'for=198.51.100.10')
+        .set('X-Forwarded-For', '198.51.100.10')
+
+      expect(response.status).toBe(200)
+      expect(error).not.toHaveBeenCalled()
+    } finally {
+      error.mockRestore()
+    }
+  })
+
   it('requires authentication for account-scoped APIs', async () => {
     const response = await request(app).get('/api/types')
     expect(response.status).toBe(401)
